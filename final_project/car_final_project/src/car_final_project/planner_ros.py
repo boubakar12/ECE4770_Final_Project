@@ -1,3 +1,6 @@
+from os import path
+from hw5_pkg.controller import time_parameterize_ramp_up_ramp_down
+from hw5_pkg.arena_node import ArenaNode
 import rospy
 import numpy as np
 from nav_msgs.msg import Path
@@ -44,8 +47,9 @@ class PlannerROSWithControl:
         # QUESTION 1.2 BEGINS
         # Send a map-frame nav_msgs/Path and speed to the controller.
         # Hint: you will need to get `speed` (which is a ros parameter) // (i found in controllers.yaml)
+        
         speed = rospy.get_param("~speed")
-        self.controller.set_path(self.controller.time_parameterize_ramp_up_ramp_down(path_states, speed, self.min_speed))
-        return 
+        path_msg = ArenaNode.path_message(path_states)
+        return self.controller(path_msg, speed)
 
         # QUESTION 1.2 ENDS
