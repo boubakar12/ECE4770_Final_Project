@@ -43,6 +43,9 @@ class PlannerROSWithControl:
         """Send a planned path to the controller."""
         # QUESTION 1.2 BEGINS
         # Send a map-frame nav_msgs/Path and speed to the controller.
-        # Hint: you will need to get `speed` (which is a ros parameter)
-        raise NotImplementedError("Complete Q1.2")
+        # Hint: you will need to get `speed` (which is a ros parameter) // (i found in controllers.yaml)
+        speed = rospy.get_param("~speed")
+        self.controller.set_path(self.controller.time_parameterize_ramp_up_ramp_down(path_states, speed, self.min_speed))
+        return 
+
         # QUESTION 1.2 ENDS
