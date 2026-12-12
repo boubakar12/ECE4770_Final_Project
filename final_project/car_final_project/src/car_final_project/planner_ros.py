@@ -67,6 +67,4 @@ class PlannerROSWithControl:
            path_msg.poses.append(p)
        return self.controller(path_msg, speed)
        # QUESTION 1.2 ENDS
-
-
        # Add to the writeup: We first use ArenaNode.path_message but the test show it did not preserve the yaw, so we build the path ourself
