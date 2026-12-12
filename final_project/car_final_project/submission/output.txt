@@ -1,0 +1,7 @@
+Room visit order: ['C', 'B', 'A']
+Time taken: 95.65
+Cathy's life: 90
+Efficiency: 0.941
+Is Cathy alive?: False
+Medicine: 60
+Doctor Time:150
